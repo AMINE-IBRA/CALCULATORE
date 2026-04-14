@@ -1,0 +1,18 @@
+# Ide/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node (in case the user adds tools later)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Build output
+dist/
+build/

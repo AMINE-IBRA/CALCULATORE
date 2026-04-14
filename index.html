@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amine Calc — A professional, full-featured calculator with Standard, Scientific, Programmer, and Unit Converter modes. Built with modern web technologies.">
+    <meta name="keywords" content="calculator, scientific calculator, programmer calculator, unit converter, online calculator, web calculator">
+    <meta name="author" content="Amine Calc">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Amine Calc — Professional Full-Feature Calculator">
+    <meta property="og:description" content="A modern, beautiful, and fully-featured online calculator with multiple modes.">
+    <meta property="og:type" content="website">
+    <title>Amine Calc — Professional Full-Feature Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+        <div class="ambient-orb ambient-orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <div class="header-left">
+            <div class="logo" id="logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect x="2" y="2" width="24" height="24" rx="6" stroke="url(#logoGrad)" stroke-width="2.5"/>
+                    <line x1="9" y1="14" x2="19" y2="14" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="14" y1="9" x2="14" y2="19" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+                            <stop offset="0%" stop-color="#6C63FF"/>
+                            <stop offset="100%" stop-color="#00D2FF"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">Amine <span class="logo-accent">Calc</span></span>
+            </div>
+        </div>
+        <nav class="mode-tabs" id="mode-tabs">
+            <button class="mode-tab active" data-mode="standard" id="tab-standard">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2"/>
+                    <line x1="8" y1="12" x2="16" y2="12"/>
+                    <line x1="12" y1="8" x2="12" y2="16"/>
+                </svg>
+                Standard
+            </button>
+            <button class="mode-tab" data-mode="scientific" id="tab-scientific">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+                Scientific
+            </button>
+            <button class="mode-tab" data-mode="programmer" id="tab-programmer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                </svg>
+                Programmer
+            </button>
+            <button class="mode-tab" data-mode="converter" id="tab-converter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="17 1 21 5 17 9"/>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                    <polyline points="7 23 3 19 7 15"/>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+                Converter
+            </button>
+        </nav>
+        <div class="header-right">
+            <button class="icon-btn" id="history-toggle" title="History">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </button>
+            <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <div class="calculator-wrapper">
+            <!-- Display -->
+            <section class="display-section" id="display-section">
+                <div class="expression-display" id="expression-display"></div>
+                <div class="result-display" id="result-display">0</div>
+                <div class="memory-indicator" id="memory-indicator" style="display:none;">M</div>
+                <div class="angle-indicator" id="angle-indicator" style="display:none;">DEG</div>
+            </section>
+
+            <!-- Programmer Extra Display -->
+            <section class="programmer-display" id="programmer-display" style="display:none;">
+                <div class="base-row">
+                    <span class="base-label active" data-base="hex" id="base-hex">HEX</span>
+                    <span class="base-value" id="hex-value">0</span>
+                </div>
+                <div class="base-row">
+                    <span class="base-label" data-base="dec" id="base-dec">DEC</span>
+                    <span class="base-value" id="dec-value">0</span>
+                </div>
+                <div class="base-row">
+                    <span class="base-label" data-base="oct" id="base-oct">OCT</span>
+                    <span class="base-value" id="oct-value">0</span>
+                </div>
+                <div class="base-row">
+                    <span class="base-label" data-base="bin" id="base-bin">BIN</span>
+                    <span class="base-value" id="bin-value">0</span>
+                </div>
+            </section>
+
+            <!-- Converter Section -->
+            <section class="converter-section" id="converter-section" style="display:none;">
+                <div class="converter-category-tabs" id="converter-category-tabs">
+                    <button class="conv-tab active" data-category="length">Length</button>
+                    <button class="conv-tab" data-category="weight">Weight</button>
+                    <button class="conv-tab" data-category="temperature">Temp</button>
+                    <button class="conv-tab" data-category="speed">Speed</button>
+                    <button class="conv-tab" data-category="area">Area</button>
+                    <button class="conv-tab" data-category="volume">Volume</button>
+                    <button class="conv-tab" data-category="data">Data</button>
+                    <button class="conv-tab" data-category="time">Time</button>
+                </div>
+                <div class="converter-inputs">
+                    <div class="converter-input-group">
+                        <select class="converter-select" id="converter-from"></select>
+                        <input type="number" class="converter-value" id="converter-from-value" placeholder="0" value="">
+                    </div>
+                    <button class="swap-btn" id="converter-swap" title="Swap units">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="17 1 21 5 17 9"/>
+                            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                            <polyline points="7 23 3 19 7 15"/>
+                            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                        </svg>
+                    </button>
+                    <div class="converter-input-group">
+                        <select class="converter-select" id="converter-to"></select>
+                        <input type="number" class="converter-value" id="converter-to-value" placeholder="0" value="" readonly>
+                    </div>
+                </div>
+                <div class="converter-formula" id="converter-formula"></div>
+            </section>
+
+            <!-- Standard Keypad -->
+            <section class="keypad standard-keypad" id="standard-keypad">
+                <div class="keypad-grid standard-grid">
+                    <button class="key key-func" data-action="percent" id="key-percent">%</button>
+                    <button class="key key-func" data-action="ce" id="key-ce">CE</button>
+                    <button class="key key-func" data-action="clear" id="key-clear">C</button>
+                    <button class="key key-func" data-action="backspace" id="key-backspace">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                            <line x1="18" y1="9" x2="12" y2="15"/>
+                            <line x1="12" y1="9" x2="18" y2="15"/>
+                        </svg>
+                    </button>
+                    <button class="key key-func" data-action="reciprocal" id="key-reciprocal">1/x</button>
+                    <button class="key key-func" data-action="square" id="key-square">x²</button>
+                    <button class="key key-func" data-action="sqrt" id="key-sqrt">√x</button>
+                    <button class="key key-op" data-action="operator" data-value="/" id="key-divide">÷</button>
+                    <button class="key key-num" data-action="number" data-value="7" id="key-7">7</button>
+                    <button class="key key-num" data-action="number" data-value="8" id="key-8">8</button>
+                    <button class="key key-num" data-action="number" data-value="9" id="key-9">9</button>
+                    <button class="key key-op" data-action="operator" data-value="*" id="key-multiply">×</button>
+                    <button class="key key-num" data-action="number" data-value="4" id="key-4">4</button>
+                    <button class="key key-num" data-action="number" data-value="5" id="key-5">5</button>
+                    <button class="key key-num" data-action="number" data-value="6" id="key-6">6</button>
+                    <button class="key key-op" data-action="operator" data-value="-" id="key-subtract">−</button>
+                    <button class="key key-num" data-action="number" data-value="1" id="key-1">1</button>
+                    <button class="key key-num" data-action="number" data-value="2" id="key-2">2</button>
+                    <button class="key key-num" data-action="number" data-value="3" id="key-3">3</button>
+                    <button class="key key-op" data-action="operator" data-value="+" id="key-add">+</button>
+                    <button class="key key-num" data-action="negate" id="key-negate">+/−</button>
+                    <button class="key key-num" data-action="number" data-value="0" id="key-0">0</button>
+                    <button class="key key-num" data-action="decimal" id="key-decimal">.</button>
+                    <button class="key key-equals" data-action="equals" id="key-equals">=</button>
+                </div>
+            </section>
+
+            <!-- Scientific Keypad -->
+            <section class="keypad scientific-keypad" id="scientific-keypad" style="display:none;">
+                <div class="scientific-extra">
+                    <button class="key key-sci" data-action="toggle-2nd" id="key-2nd">2nd</button>
+                    <button class="key key-sci" data-action="toggle-angle" id="key-angle">DEG</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="sin" id="key-sin">sin</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="cos" id="key-cos">cos</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="tan" id="key-tan">tan</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="ln" id="key-ln">ln</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="log" id="key-log">log</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="factorial" id="key-factorial">x!</button>
+                    <button class="key key-sci" data-action="constant" data-value="pi" id="key-pi">π</button>
+                    <button class="key key-sci" data-action="constant" data-value="e" id="key-e">e</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="power" id="key-power">xʸ</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="exp" id="key-exp">EXP</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="mod" id="key-mod">mod</button>
+                    <button class="key key-sci" data-action="open-paren" id="key-open-paren">(</button>
+                    <button class="key key-sci" data-action="close-paren" id="key-close-paren">)</button>
+                    <button class="key key-sci" data-action="memory" data-value="mc" id="key-mc">MC</button>
+                    <button class="key key-sci" data-action="memory" data-value="mr" id="key-mr">MR</button>
+                    <button class="key key-sci" data-action="memory" data-value="m+" id="key-mplus">M+</button>
+                    <button class="key key-sci" data-action="memory" data-value="m-" id="key-mminus">M−</button>
+                    <button class="key key-sci" data-action="memory" data-value="ms" id="key-ms">MS</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="abs" id="key-abs">|x|</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="floor" id="key-floor">⌊x⌋</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="ceil" id="key-ceil">⌈x⌉</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="rand" id="key-rand">Rand</button>
+                    <button class="key key-sci" data-action="sci-func" data-value="10x" id="key-10x">10ˣ</button>
+                </div>
+                <div class="keypad-grid standard-grid">
+                    <button class="key key-func" data-action="percent">%</button>
+                    <button class="key key-func" data-action="ce">CE</button>
+                    <button class="key key-func" data-action="clear">C</button>
+                    <button class="key key-func" data-action="backspace">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                            <line x1="18" y1="9" x2="12" y2="15"/>
+                            <line x1="12" y1="9" x2="18" y2="15"/>
+                        </svg>
+                    </button>
+                    <button class="key key-func" data-action="reciprocal">1/x</button>
+                    <button class="key key-func" data-action="square">x²</button>
+                    <button class="key key-func" data-action="sqrt">√x</button>
+                    <button class="key key-op" data-action="operator" data-value="/">÷</button>
+                    <button class="key key-num" data-action="number" data-value="7">7</button>
+                    <button class="key key-num" data-action="number" data-value="8">8</button>
+                    <button class="key key-num" data-action="number" data-value="9">9</button>
+                    <button class="key key-op" data-action="operator" data-value="*">×</button>
+                    <button class="key key-num" data-action="number" data-value="4">4</button>
+                    <button class="key key-num" data-action="number" data-value="5">5</button>
+                    <button class="key key-num" data-action="number" data-value="6">6</button>
+                    <button class="key key-op" data-action="operator" data-value="-">−</button>
+                    <button class="key key-num" data-action="number" data-value="1">1</button>
+                    <button class="key key-num" data-action="number" data-value="2">2</button>
+                    <button class="key key-num" data-action="number" data-value="3">3</button>
+                    <button class="key key-op" data-action="operator" data-value="+">+</button>
+                    <button class="key key-num" data-action="negate">+/−</button>
+                    <button class="key key-num" data-action="number" data-value="0">0</button>
+                    <button class="key key-num" data-action="decimal">.</button>
+                    <button class="key key-equals" data-action="equals">=</button>
+                </div>
+            </section>
+
+            <!-- Programmer Keypad -->
+            <section class="keypad programmer-keypad" id="programmer-keypad" style="display:none;">
+                <div class="programmer-extra">
+                    <div class="bit-controls">
+                        <button class="key key-prog" data-action="bitwise" data-value="lsh" id="key-lsh">LSH</button>
+                        <button class="key key-prog" data-action="bitwise" data-value="rsh" id="key-rsh">RSH</button>
+                        <button class="key key-prog" data-action="bitwise" data-value="and" id="key-and">AND</button>
+                        <button class="key key-prog" data-action="bitwise" data-value="or" id="key-or">OR</button>
+                        <button class="key key-prog" data-action="bitwise" data-value="xor" id="key-xor">XOR</button>
+                        <button class="key key-prog" data-action="bitwise" data-value="not" id="key-not">NOT</button>
+                    </div>
+                </div>
+                <div class="keypad-grid programmer-grid">
+                    <button class="key key-hex" data-action="number" data-value="A" id="key-A">A</button>
+                    <button class="key key-hex" data-action="number" data-value="B" id="key-B">B</button>
+                    <button class="key key-func" data-action="clear">C</button>
+                    <button class="key key-func" data-action="backspace">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                            <line x1="18" y1="9" x2="12" y2="15"/>
+                            <line x1="12" y1="9" x2="18" y2="15"/>
+                        </svg>
+                    </button>
+                    <button class="key key-hex" data-action="number" data-value="C" id="key-C-hex">C</button>
+                    <button class="key key-hex" data-action="number" data-value="D" id="key-D">D</button>
+                    <button class="key key-hex" data-action="number" data-value="E" id="key-E">E</button>
+                    <button class="key key-op" data-action="operator" data-value="/">÷</button>
+                    <button class="key key-hex" data-action="number" data-value="F" id="key-F">F</button>
+                    <button class="key key-num" data-action="number" data-value="7">7</button>
+                    <button class="key key-num" data-action="number" data-value="8">8</button>
+                    <button class="key key-op" data-action="operator" data-value="*">×</button>
+                    <button class="key key-func" data-action="percent">%</button>
+                    <button class="key key-num" data-action="number" data-value="4">4</button>
+                    <button class="key key-num" data-action="number" data-value="5">5</button>
+                    <button class="key key-op" data-action="operator" data-value="-">−</button>
+                    <button class="key key-func" data-action="ce">CE</button>
+                    <button class="key key-num" data-action="number" data-value="1">1</button>
+                    <button class="key key-num" data-action="number" data-value="2">2</button>
+                    <button class="key key-op" data-action="operator" data-value="+">+</button>
+                    <button class="key key-num" data-action="number" data-value="9">9</button>
+                    <button class="key key-num" data-action="negate">+/−</button>
+                    <button class="key key-num" data-action="number" data-value="0">0</button>
+                    <button class="key key-equals" data-action="equals">=</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- History Panel -->
+        <aside class="history-panel" id="history-panel">
+            <div class="history-header">
+                <h2>History</h2>
+                <button class="icon-btn" id="clear-history" title="Clear History">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="history-list" id="history-list">
+                <div class="history-empty" id="history-empty">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <p>No history yet</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Keyboard Shortcut Hint -->
+    <div class="keyboard-hint" id="keyboard-hint">
+        <span>⌨️ Keyboard shortcuts available</span>
+        <button class="hint-close" id="hint-close">×</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="main-footer">
+        <p>&copy; <span id="footer-year"></span> Amine Calc. All rights reserved.</p>
+    </footer>
+
+    <script src="js/calculator.js"></script>
+    <script src="js/converter.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
